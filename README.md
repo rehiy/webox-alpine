@@ -12,6 +12,7 @@
 | `nginx-proxy` | Nginx 代理（图片裁切、缓存） |
 | `nginx-geoip` | Nginx GeoIP 模块 |
 | `php5` ~ `php8.5` | 多版本 PHP-FPM |
+| `php8.6` | PHP 8.6 试验组件（Alpine edge/testing） |
 | `redis` | Redis 缓存 |
 | `crond` | 定时任务 |
 | `logrotate` | 日志轮转 |

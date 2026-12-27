@@ -50,7 +50,7 @@ if [ ! -e /usr/bin/php ]; then
 fi
 
 if [ ! -e /usr/bin/phar ]; then
-    ln -sf phar.phar85 /usr/bin/phar
+    ln -sf phar85.phar /usr/bin/phar
 fi
 
 # fix nginx config
