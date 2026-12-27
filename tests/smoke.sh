@@ -19,11 +19,14 @@ wget -qO /dev/null http://127.0.0.1/
 
 case "$profile" in
     full|php85) php=85 ;;
+    php83) php=83 ;;
     php84) php=84 ;;
+    php86) php=86 ;;
     nginx) exit 0 ;;
     *) echo "Unknown profile: $profile" >&2; exit 1 ;;
 esac
 
+"php$php" -r 'exit(extension_loaded("json") && extension_loaded("redis") && extension_loaded("pdo_mysql") ? 0 : 1);'
 wkit "php$php" start
 trap 'wkit "php$php" stop; wkit nginx stop' EXIT
 "php-fpm$php" -t

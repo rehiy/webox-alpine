@@ -1,0 +1,70 @@
+#!/bin/sh -e
+#
+
+if ! grep -Eq '/edge/(main|community)([[:space:]]|$)' /etc/apk/repositories; then
+    echo 'php8.6 requires Alpine edge; packages currently reside in edge/testing' >&2
+    exit 1
+fi
+
+# Explicitly opt in to testing for this install; leave global repositories unchanged.
+apk add --no-cache --repository https://dl-cdn.alpinelinux.org/alpine/edge/testing php86 php86-fpm \
+    php86-phar \
+    php86-bcmath \
+    php86-bz2 \
+    php86-calendar \
+    php86-curl \
+    php86-ctype \
+    php86-dom \
+    php86-exif \
+    php86-fileinfo \
+    php86-ftp \
+    php86-gd \
+    php86-gettext \
+    php86-iconv \
+    php86-intl \
+    php86-mbstring \
+    php86-mysqli \
+    php86-mysqlnd \
+    php86-openssl \
+    php86-pecl-redis \
+    php86-pdo_mysql \
+    php86-pdo_pgsql \
+    php86-pdo_sqlite \
+    php86-pgsql \
+    php86-posix \
+    php86-session \
+    php86-shmop \
+    php86-simplexml \
+    php86-soap \
+    php86-sockets \
+    php86-sqlite3 \
+    php86-tidy \
+    php86-tokenizer \
+    php86-xml \
+    php86-xmlreader \
+    php86-xmlwriter \
+    php86-xsl \
+    php86-zip
+
+rm -rf /etc/php86/php-fpm.d
+rm -rf /var/lib/php86
+
+# fix php cli
+
+if [ ! -e /usr/bin/php ]; then
+    ln -sf php86 /usr/bin/php
+fi
+
+if [ ! -e /usr/bin/phar ]; then
+    ln -sf phar86.phar /usr/bin/phar
+fi
+
+# fix nginx config
+
+sed -i 's#php/#php86/#g' /etc/nginx/http.d/server_fastcgi_php
+sed -i 's#php/#php86/#g' /etc/nginx/http.d/server_status
+
+# add profiles
+
+cp -av etc /
+cp -av usr /

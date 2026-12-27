@@ -14,8 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        alpine: ['3.24', edge]
-        profile: [slim, nginx, php84, php85, full]
+        alpine: ['3.25', edge]
+        profile: [slim, nginx, php83, php84, php85, full]
+        include:
+          - alpine: edge
+            profile: php86
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install and test services
@@ -30,8 +33,10 @@ jobs:
             case "$PROFILE" in
               slim) modules="crond" ;;
               nginx) modules="crond nginx nginx-proxy" ;;
+              php83) modules="crond nginx nginx-php php8.3" ;;
               php84) modules="crond nginx nginx-php php8.4" ;;
               php85) modules="crond nginx nginx-php php8.5" ;;
+              php86) modules="crond nginx nginx-php php8.6" ;;
               full) modules="crond mysql nginx nginx-proxy nginx-php php8.5 redis" ;;
             esac
             sh install wkit-container $modules

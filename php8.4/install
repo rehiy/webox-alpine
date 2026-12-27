@@ -14,7 +14,6 @@ apk add --no-cache php84 php84-fpm \
     php84-gd \
     php84-gettext \
     php84-iconv \
-    php84-json \
     php84-mbstring \
     php84-mysqli \
     php84-mysqlnd \
@@ -47,10 +46,10 @@ if [ ! -e /usr/bin/php ]; then
 fi
 
 if [ ! -e /usr/bin/phar ]; then
-    ln -sf phar83.phar /usr/bin/phar
+    ln -sf phar84.phar /usr/bin/phar
 fi
 if [ ! -e /usr/bin/phar.phar ]; then
-    ln -sf phar83.phar /usr/bin/phar.phar
+    ln -sf phar84.phar /usr/bin/phar.phar
 fi
 
 # fix nginx config

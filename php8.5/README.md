@@ -23,7 +23,7 @@ sockets, sqlite3, tidy, tokenizer, xml, xmlreader, xmlwriter, xsl, zip
 
 ```bash
 ln -sf php85 /usr/bin/php
-ln -sf phar.phar85 /usr/bin/phar
+ln -sf phar85.phar /usr/bin/phar
 ```
 
 ## 管理
